@@ -31,8 +31,7 @@ initSchedulerTables();
 loadSkills();
 
 console.log(`  ✅ Config loaded`);
-console.log(`  ⚡ Fast model: ${config.fastModel}`);
-console.log(`  🧠 Deep model: ${config.deepModel}`);
+console.log(`  🤖 Model: ${config.model}`);
 console.log(`  ✅ Allowed users: ${[...config.allowedUserIds].join(", ")}`);
 
 console.log(`\n  Services:`);

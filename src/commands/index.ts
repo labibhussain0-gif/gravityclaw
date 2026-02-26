@@ -25,8 +25,7 @@ commands.set("status", (chatId) => {
     return {
         text: `🪐 *Gravity Claw v0.3.0*
 
-⚡ Fast: \`${config.fastModel}\`
-🧠 Deep: \`${config.deepModel}\`
+🤖 AI Model: \`${config.model}\`
 
 📊 *Your Stats:*
 💾 Memories: ${stats.memories}
@@ -62,10 +61,9 @@ commands.set("compact", async (chatId) => {
 // ── /model — show or switch model info ──
 commands.set("model", () => {
     return {
-        text: `⚡ *Fast model:* \`${config.fastModel}\`
-🧠 *Deep model:* \`${config.deepModel}\`
+        text: `🤖 *AI Model:* \`${config.model}\`
 
-The fast model handles everything first. If a task is complex, it escalates to the deep model automatically.`,
+Gravity Claw runs natively on Kimi K 2.5 directly.`,
         skipLLM: true,
     };
 });

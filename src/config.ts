@@ -42,15 +42,10 @@ export const config = {
     /** Telegram bot token from @BotFather */
     telegramBotToken: required("TELEGRAM_BOT_TOKEN"),
 
-    // ── Fast model (GPT-4.1 Nano) ──
-    fastEndpoint: required("AZURE_AI_FAST_ENDPOINT"),
-    fastApiKey: required("AZURE_AI_FAST_API_KEY"),
-    fastModel: process.env.AZURE_AI_FAST_MODEL || "gpt-4.1-nano",
-
-    // ── Deep model (Kimi K 2.5) ──
-    deepEndpoint: required("AZURE_AI_DEEP_ENDPOINT"),
-    deepApiKey: required("AZURE_AI_DEEP_API_KEY"),
-    deepModel: process.env.AZURE_AI_DEEP_MODEL || "Kimi-K2.5",
+    // ── Single model (Kimi K 2.5) ──
+    endpoint: required("AZURE_AI_ENDPOINT"),
+    apiKey: required("AZURE_AI_API_KEY"),
+    model: process.env.AZURE_AI_MODEL || "Kimi-K2.5",
 
     // ── Azure AI Services (Speech + Translator + Language) ──
     azureServicesKey: optional("AZURE_SERVICES_KEY"),

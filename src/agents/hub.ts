@@ -12,8 +12,8 @@ import type { Subagent, SubagentResult } from "./subagent.js";
 const registry = new Map<string, Subagent>();
 
 const reviewClient = new OpenAI({
-    baseURL: config.fastEndpoint,
-    apiKey: config.fastApiKey,
+    baseURL: config.endpoint,
+    apiKey: config.apiKey,
 });
 
 // ── Registry ────────────────────────────────────────────
@@ -84,7 +84,7 @@ async function reviewPerformance(
 ): Promise<void> {
     try {
         const response = await reviewClient.chat.completions.create({
-            model: config.fastModel,
+            model: config.model,
             max_tokens: 200,
             messages: [
                 {

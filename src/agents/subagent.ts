@@ -53,10 +53,10 @@ export abstract class Subagent {
         this.tools = opts.tools;
         this.maxIterations = opts.maxIterations ?? 8;
 
-        // Subagents use the same fast model client as the hub
+        // Subagents use the same model client as the hub
         this.client = new OpenAI({
-            baseURL: config.fastEndpoint,
-            apiKey: config.fastApiKey,
+            baseURL: config.endpoint,
+            apiKey: config.apiKey,
         });
     }
 
@@ -130,7 +130,7 @@ export abstract class Subagent {
 
             try {
                 const response = await this.client.chat.completions.create({
-                    model: config.fastModel,
+                    model: config.model,
                     max_tokens: 4096,
                     tools: toolDefs.length > 0 ? toolDefs : undefined,
                     messages,

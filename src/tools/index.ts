@@ -1,7 +1,7 @@
 import type OpenAI from "openai";
 import { features } from "../config.js";
 import * as getCurrentTime from "./get-current-time.js";
-import * as thinkDeeper from "./think-deeper.js";
+
 import * as translate from "./translate.js";
 import * as analyzeImage from "./analyze-image.js";
 import * as analyzeText from "./analyze-text.js";
@@ -112,19 +112,13 @@ if (features.language) {
     standardTools.push(analyzeText.definition);
 }
 
-/** Fast model tools — includes think_deeper + MCP tools */
-export function getFastModelTools(): OpenAI.Chat.Completions.ChatCompletionTool[] {
-    return [...standardTools, thinkDeeper.definition, ...getMcpToolDefinitions()];
-}
-
-/** Deep model tools — no routing tool + MCP tools */
-export function getDeepModelTools(): OpenAI.Chat.Completions.ChatCompletionTool[] {
+/** Agent tools — includes standard tools + MCP tools */
+export function getAgentTools(): OpenAI.Chat.Completions.ChatCompletionTool[] {
     return [...standardTools, ...getMcpToolDefinitions()];
 }
 
-// Keep static exports for backward compatibility
-export const fastModelTools = getFastModelTools();
-export const deepModelTools = getDeepModelTools();
+// Keep static export for backward compatibility
+export const agentTools = getAgentTools();
 
 /** Execute a tool by name */
 export async function executeTool(

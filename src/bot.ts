@@ -181,13 +181,7 @@ export function createBot(): Bot {
                 history as ChatMessage[],
                 {
                     onToken: (token) => { accumulatedText += token; },
-                    onStatus: (status) => {
-                        if (status === "🧠" && sentMessageId) {
-                            accumulatedText = "";
-                            lastFlushedText = "";
-                            ctx.api.editMessageText(chatId, sentMessageId, "🧠 Thinking deeply…").catch(() => { });
-                        }
-                    },
+                    onStatus: () => { },
                 },
                 chatId
             );
@@ -262,7 +256,6 @@ function persistMessages(chatId: number, userMsg: string, assistantMsg: string) 
 
 /** Log response to console */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-function logResponse(ctx: any, result: { text: string; model: string }) {
-    const tag = result.model === "deep" ? "🧠 deep" : "⚡ fast";
-    console.log(`📤 [${tag}] ${result.text.slice(0, 100)}${result.text.length > 100 ? "…" : ""}`);
+function logResponse(ctx: any, result: { text: string }) {
+    console.log(`📤 [Kimi] ${result.text.slice(0, 100)}${result.text.length > 100 ? "…" : ""}`);
 }
